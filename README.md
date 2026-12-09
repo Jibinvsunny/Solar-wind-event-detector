@@ -18,6 +18,24 @@ The criteria follow the hand-made catalogue of 290 CIRs (2008–2019) in the MSc
 
 ![CIR of 8-9 March 2008](docs/figures/cir_2008_03_08.png)
 
+## Validation on solar cycle 24 (9 Dec 2026)
+
+Detector v0 was compared with 249 "pure" CIRs from the hand-made thesis catalogue (290 CIRs, 2008–2019, minus 41 that overlap a Richardson & Cane CME disturbance). Even and odd years are scored separately, so each half covers every phase of the solar cycle.
+
+| Years | Thesis CIRs | Found | Hit rate | Detections | Extra detections (inside a CME) | Precision |
+|---|---|---|---|---|---|---|
+| Even (2008, 2010 … 2018) | 123 | 101 | 82 % | 134 | 32 (9) | 76 % |
+| Odd (2009, 2011 … 2019) | 126 | 101 | 80 % | 137 | 36 (13) | 74 % |
+| All | 249 | 202 | 81 % | 271 | 68 (22) | 75 % |
+
+Detected start and end times are a median 1.3 h and 1.4 h later than the hand-picked times. Most misses (40 of 47) are streams that exceed 500 km/s only briefly or start before the speed has dropped from the previous stream; the extras still need checking by eye, since some look like real CIRs absent from the hand list. Details: [docs/CIR_DETECTOR.md](docs/CIR_DETECTOR.md).
+
+![Start and end offsets of the detected CIRs](docs/figures/cir_v0_offsets_2008_2019.png)
+
+```bash
+python scripts/validate_cir_cycle24.py <cleaned 1min folder> <thesis CIR csv> <R&C ICME csv> <output folder>
+```
+
 ## Usage
 
 ```bash
@@ -36,10 +54,11 @@ cirs = detect_cirs(df)                                  # all candidates, with c
 ## Layout
 
 ```
-src/swevents/    the package: cir.py (CIR detector), cli.py (the swevents command)
-tests/           automated tests (synthetic CIR, settings, command line)
+src/swevents/    the package: cir.py (CIR detector), compare.py (validation against a catalogue), cli.py (the swevents command)
+tests/           automated tests (synthetic CIR, matching and ratios, settings, command line)
+scripts/         validation runs (validate_cir_cycle24.py)
 docs/            method notes and figures
-examples/        plot of one detected CIR
+examples/        plot of one detected CIR; quick-look PDF of many events
 ```
 
 ## Author

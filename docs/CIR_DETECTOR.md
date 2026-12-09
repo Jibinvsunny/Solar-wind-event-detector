@@ -61,8 +61,32 @@ strict = detect_cirs(df, CIRSettings(b_factor=2.0))     # change a threshold
 the hand-picked interval in the thesis text is 06:56 UT to 12:54 UT
 (`examples/plot_cir_event.py`).
 
+## Validation on 2008–2019 (9 Dec 2026)
+
+Reference: 249 pure CIRs of the thesis catalogue (290 minus the 41 that overlap a Richardson & Cane interval from the CME shock to the ICME end). A hit is a thesis CIR that overlaps a detected CIR; an extra is a detection that overlaps no thesis CIR. Detections overlapping one of the 41 mixed events are not scored.
+
+| Years | Hit rate | Precision | Start offset (median, 16–84 %) | End offset (median, 16–84 %) |
+|---|---|---|---|---|
+| Set A, even years | 101/123 = 82 % | 102/134 = 76 % | +1.2 h (−2.2 to +6.2) | +2.2 h (−2.6 to +9.6) |
+| Set B, odd years | 101/126 = 80 % | 101/137 = 74 % | +1.6 h (−2.2 to +9.2) | +0.8 h (−1.8 to +10.4) |
+| All | 202/249 = 81 % | 203/271 = 75 % | +1.3 h | +1.4 h |
+
+**Misses (47).** 40 had no high-speed-stream onset: every one exceeds 500 km/s in the 1-min data, but 16 never reach 500 km/s in the 3-h running mean, 7 stay above 500 km/s for less than 6 h, 7 follow an earlier stream without the speed falling below 450 km/s, and 10 for other reasons. 7 had a candidate that failed a required criterion. Relaxing the stream rule to "30-min mean above 500 km/s for 1 h, stream ends below 480 km/s" raises the hit rate to 88 % (set A) and 86 % (set B), but adds extras (precision 71 % and 68 %).
+
+**Extras (68).** 22 lie inside an R&C CME interval (a CME, not a false CIR). The other 46 are in the quick-look PDF for checking by eye; some look like clear CIRs absent from the hand list (e.g. 24–25 Jan 2008).
+
+**Slow-wind ratios of the thesis CIRs** (peak inside the CIR / median of the 24 h before it; all 249):
+
+| Quantity | 5 % | 10 % | 25 % | 50 % |
+|---|---|---|---|---|
+| Np | 1.24 | 1.49 | 1.96 | 3.07 |
+| Pdyn | 1.55 | 1.84 | 2.54 | 3.66 |
+| B | 1.34 | 1.57 | 2.02 | 2.85 |
+| Ptot | 1.85 | 2.21 | 3.88 | 7.10 |
+| Speed rise (km/s) | 114 | 142 | 186 | 245 |
+
+Sets A and B give nearly the same values. Applying the set-A 5 % limits as a confirmation step and testing on set B lowered the hit rate to 74 % while precision stayed at 75 %: the extras are as strongly compressed as the thesis CIRs, so they cannot be removed by these ratios. The eye check of the extras decides how to read them.
+
 ## Status
 
-v0, 8 December 2026. Next: compare with the 290 thesis CIRs (hits, misses,
-extra events) and tune the thresholds; then sheath and magnetic-cloud
-detectors, and removal of CIR candidates that overlap ICMEs.
+v0, 8 December 2026; validated 9 December 2026. Next: eye check of the 46 extras; a stream rule closer to the hand method (1-min peaks, a new stream after a speed rise without a drop below 450 km/s), tuned on set A and tested on set B; then sheath and magnetic-cloud detectors, and removal of CIR candidates that overlap ICMEs.
