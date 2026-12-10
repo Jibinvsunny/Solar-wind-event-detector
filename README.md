@@ -36,6 +36,14 @@ Detected start and end times are a median 1.3 h and 1.4 h later than the hand-pi
 python scripts/validate_cir_cycle24.py <cleaned 1min folder> <thesis CIR csv> <R&C ICME csv> <output folder>
 ```
 
+## CIR detector v1 (11 Dec 2026)
+
+v1 (`swevents.cir_v1`) uses the rules that came out of checking every v0
+validation case by eye: 188 of the 290 thesis CIRs stay CIRs, 38 turned out to
+be CMEs and 15 new CIRs were found among the extra detections. Against these
+eye labels v1 finds 92 % (set A) and 84 % (set B) of the CIRs, with 87 % and
+83 % precision. Details: `docs/CIR_DETECTOR_V1.md`.
+
 ## Usage
 
 ```bash
